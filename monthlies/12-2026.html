@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Felix Hiller</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .qa-pair {
+    position: relative;
+    min-height: 80vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+  }
+  .qa-pair .qa-box {
+    box-sizing: border-box;
+    width: 50%;
+    max-width: none;
+    padding: 1.5em;
+    border-radius: 20px;
+    color: #222;
+  }
+  .qa-pair .qa-box h2 { margin-top: 0; }
+  .qa-pair .qa-box p { margin-bottom: 0; }
+  .qa-pair .qa-left  { background: #cfe3ff; }
+  .qa-pair .qa-right { background: #ffd9cf; }
+  .qa-pair .qa-middle {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 16%;
+    text-align: center;
+  }
+  .qa-pair .qa-middle label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4em;
+  }
+  .qa-pair .qa-middle input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.6em;
+    font: inherit;
+    color: #222;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  @media (max-width: 700px) {
+    .qa-pair {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5em;
+      padding: 1em;
+      min-height: 0;
+    }
+    .qa-pair .qa-box { width: 100%; max-width: 28em; }
+    .qa-pair .qa-middle {
+      position: static;
+      transform: none;
+      width: 100%;
+      max-width: 20em;
+    }
+  }
+  h1.qa-title {
+  text-align: center;
+  margin: 0;
+  padding: 1em 0.5em 0;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<nav>
+<a href="index.html">Home</a>
+<a href="RPGs/index.html">RPGs</a>
+<a href="crosswords/index.html">Crosswords</a>
+<a href="sudokus/index.html">Sudokus</a>
+<a href="index.html">Monthlies</a>
+</nav>
+</header>
+<h1 class="qa-title">Scene III</h1>
+<div class="qa-pair">
+    <div class="qa-box qa-left">
+      <p>One improved by themselves<br>
+	  Rough replacing you, but beared<br>
+	  How confused</p>
+    </div>
+
+    <div class="qa-middle">
+      <label for="qa-answer">Answer:</label>
+      <input id="qa-answer" type="text" autocomplete="off">
+	  <button id="qa-submit" type="button">Submit</button>
+	  <p id="answer-result"></p>
+    </div>
+
+    <div class="qa-box qa-right">
+      <p>20193723 (6)<br>
+	  T01010010000000000001H010100<br>
+	  85121654 (6)
+	  </p>
+    </div>
+  </div>
+<script>
+  var input  = document.getElementById('qa-answer');
+  var button = document.getElementById('qa-submit');
+  var result = document.getElementById('answer-result');
+
+  var CORRECT_HASH = 'e6ce6d5ae93bc9fc58c6ac01480bd0437a2bc391600839769d2a741c08621cc7';
+
+  async function sha256(text) {
+    var data = new TextEncoder().encode(text);
+    var buf  = await crypto.subtle.digest('SHA-256', data);
+    return Array.from(new Uint8Array(buf))
+      .map(function (b) { return b.toString(16).padStart(2, '0'); })
+      .join('');
+  }
+
+  async function checkAnswer() {
+    var answer = input.value.trim().toLowerCase();
+    var hash = await sha256(answer);
+    result.textContent = (hash === CORRECT_HASH)
+      ? 'Correct!'
+      : 'Not quite, try again.';
+  }
+
+  button.addEventListener('click', checkAnswer);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') checkAnswer();
+  });
+</script>
+</body>
+</html>
