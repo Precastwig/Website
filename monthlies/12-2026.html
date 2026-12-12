@@ -64,6 +64,22 @@
       max-width: 20em;
     }
   }
+  .qa-pair .qa-right .apply {
+  display: block;
+  position: relative;
+  padding-left: 1.6em;
+  overflow-wrap: anywhere;
+}
+.qa-pair .qa-right .apply::before {
+  content: "\2190";           /* ← */
+  position: absolute;
+  left: 0;
+  opacity: 0.55;
+}
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-0.25em); }
+}
   h1.qa-title {
   text-align: center;
   margin: 0;
@@ -97,11 +113,12 @@
     </div>
 
     <div class="qa-box qa-right">
-      <p>20193723 (6)<br>
-	  T01010010000000000001H010100<br>
-	  85121654 (6)
-	  </p>
-    </div>
+  <p>
+    <span class="apply">20|1|9|3|7|23</span>
+    <span class="apply">T01010010000000000001H010100</span>
+    85121654 (6)
+  </p>
+</div>
   </div>
 <script>
   var input  = document.getElementById('qa-answer');
